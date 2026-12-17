@@ -11,7 +11,7 @@ class DonationController extends Controller
 {
     public function donors()
     {
-        $donors = User::with('donations')->where('type', 'donor')->latest()
+        $donors = User::with(['donations' => fn ($query) => $query->completed()])->where('type', 'donor')->latest()
             ->paginate(env('PAGE_SIZE'));
         return view('dashboard.donors', compact('donors'));
     }

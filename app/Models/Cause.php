@@ -34,7 +34,7 @@ class Cause extends Model
 
     }
     public function getRaisedAttribute(){
-        return $this->donations->sum('amount');
+        return $this->donations->where('status', 'completed')->sum('amount');
     }
 
 
