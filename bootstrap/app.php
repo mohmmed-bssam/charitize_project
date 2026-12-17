@@ -25,6 +25,9 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->web(ChangeLang::class);
+
+        // Stripe cannot send a CSRF token; the webhook checks its signature instead.
+        $middleware->validateCsrfTokens(except: ['stripe/webhook']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

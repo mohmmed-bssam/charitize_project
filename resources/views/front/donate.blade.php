@@ -36,6 +36,9 @@
                 </div>
                 <div class="col-lg-5 donate-form bg-primary py-5 text-center wow fadeIn" data-wow-delay="0.5s">
                     <div class="h-100 p-5">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">{{ $errors->first() }}</div>
+                        @endif
                         <form action="{{ route('front.donate.process') }}" method="POST">
                             @csrf
                             <input type="hidden" name="case_id" value="{{ $case->id }}">

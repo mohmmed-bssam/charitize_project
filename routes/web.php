@@ -13,7 +13,7 @@ use App\Http\Controllers\Dashboard\TestimonialController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
-use App\Models\User;
+use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -46,6 +46,10 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
             '/donation/success',
             [PaymentController::class, 'donate_success']
         )->name('donate.success');
+        Route::get(
+            '/donation/paypal/success',
+            [PaymentController::class, 'paypal_success']
+        )->name('donate.paypal.success');
         Route::get(
             '/donation/cancel',
             [PaymentController::class, 'donate_cancel']
@@ -89,9 +93,5 @@ Route::prefix(LaravelLocalization::setLocale())->group(function () {
     require __DIR__ . '/auth.php';
 });
 
-// Route::get('/test-notification', function () {
-Route::get('/send-notify', function () {
-    $admin = User::where('type', 'admin')->first();
-    $admin->notify(new \App\Notifications\NewDonation());
-    return 'Notification sent!';
-})->name('send_notify_donate');
+// Called by Stripe, so it stays outside the localized routes.
+Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
